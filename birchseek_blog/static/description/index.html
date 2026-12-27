@@ -1,0 +1,92 @@
+<section class="container py-5">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h1 style="color:#161d17; font-size:36px; margin-bottom:16px;">BirchSeek Blog</h1>
+            <p style="font-size:18px; color:#161d17;">
+                Receive articles from BirchSeek as blog posts of your Odoo website, with images, tags, SEO fields and
+                structured data.
+            </p>
+            <div class="alert alert-info" style="margin-top:24px;">
+                This app needs an external service: a BirchSeek account with a paid plan. The app itself costs nothing.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h2 style="color:#2c6e49; font-size:26px;">What it does</h2>
+            <p>
+                BirchSeek writes SEO articles and checks each factual claim against the page it cites. This app receives
+                each approved article and saves it as a blog post.
+            </p>
+            <ul>
+                <li>Title, content and teaser, with tables, quotes and YouTube videos.</li>
+                <li>The featured image as the cover and as the image for social networks.</li>
+                <li>The images of the text as attachments on your own website, with alt text.</li>
+                <li>SEO title, SEO description and the address of the post.</li>
+                <li>Tags. A tag that does not exist is made.</li>
+                <li>Structured data (JSON-LD) in the head of the page.</li>
+            </ul>
+            <p>
+                New posts are unpublished, so that you read each article first. You can turn on "Publish at once".
+            </p>
+            <img src="main_screenshot.png" alt="A BirchSeek article as a blog post" class="img-fluid border" style="margin-top:16px;"/>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h2 style="color:#2c6e49; font-size:26px;">Set it up</h2>
+            <ol>
+                <li>Open Website, Configuration, Settings, BirchSeek and copy the endpoint URL.</li>
+                <li>In BirchSeek, add a Webhook connector with that URL. BirchSeek shows a signing secret.</li>
+                <li>Paste the secret in Odoo, select a blog and save.</li>
+                <li>In BirchSeek, click "Send a test".</li>
+            </ol>
+            <img src="settings.png" alt="The BirchSeek settings of a website" class="img-fluid border" style="margin-top:16px;"/>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h2 style="color:#2c6e49; font-size:26px;">When an article changes</h2>
+            <p>
+                BirchSeek sends an article again after a refresh. The app updates the same post. It keeps the status, the
+                blog, the author, the tags, the date and the address that you set.
+            </p>
+            <img src="posts.png" alt="The blog of the website with a BirchSeek article" class="img-fluid border" style="margin-top:16px;"/>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h2 style="color:#2c6e49; font-size:26px;">Data and security</h2>
+            <ul>
+                <li>Each request needs a valid signature. BirchSeek gets no user and no API key of your database.</li>
+                <li>The app downloads images from api.birchseek.com. It makes no other external request.</li>
+                <li>The answer to a delivery has the ID, the status and the address of the post. The app sends nothing else.</li>
+                <li>The settings page does not show the saved secret.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h2 style="color:#2c6e49; font-size:26px;">Requirements</h2>
+            <p>
+                Odoo 18, 19 or 20 on Odoo.sh or on your own server, with the Blog app and https. Community and Enterprise.
+            </p>
+            <p>Support: <a href="mailto:contact@birchseek.com">contact@birchseek.com</a></p>
+        </div>
+    </div>
+</section>
