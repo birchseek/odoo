@@ -30,6 +30,8 @@ class BlogPost(models.Model):
             post.write(values)
         else:
             post = posts.create({**self._birchseek_defaults(website, article), **values})
+            # Odoo tells the followers of the blog only about a post that has no date yet.
+            post.published_date = article.published_at
         return {
             "id": str(post.id),
             "status": "published" if post._birchseek_is_public() else "draft",
@@ -59,7 +61,6 @@ class BlogPost(models.Model):
             "tag_ids": [fields.Command.set(tags.ids)],
             "seo_name": article.slug,
             "is_published": website.birchseek_publish,
-            "published_date": article.published_at,
         }
 
     def _birchseek_cover(self, url):
@@ -82,7 +83,7 @@ class BlogPost(models.Model):
 
     def _birchseek_is_public(self):
         self.ensure_one()
-        return self.active and self.is_published and self.post_date <= fields.Datetime.now()
+        return self.active and self.is_published
 
     def _birchseek_url(self, website, language):
         self.ensure_one()
