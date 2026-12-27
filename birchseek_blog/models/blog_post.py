@@ -1,7 +1,5 @@
 import json
 
-from markupsafe import Markup
-
 from odoo import api, fields, models
 
 from ..tools.body import prepare_body
@@ -72,10 +70,15 @@ class BlogPost(models.Model):
             properties.update(opacity="0.4", resize_class="o_record_has_cover o_half_screen_height")
         return json.dumps({**properties, "background-image": f"url('{url}')"})
 
-    def _birchseek_safe_json_ld(self):
-        """The structured data for a script tag, without a character that can end the tag."""
-        self.ensure_one()
-        return Markup((self.sudo().birchseek_json_ld or "").replace("<", "\\u003c"))
+    def _get_jsonld_dict(self, is_detail_page=False):
+        """Print the structured data of the article in place of the data that Odoo makes for the post."""
+        schemas = super()._get_jsonld_dict(is_detail_page)
+        json_ld = is_detail_page and self.sudo().birchseek_json_ld
+        if not json_ld:
+            return schemas
+        article = json.loads(json_ld)
+        nodes = article.get("@graph") or [{key: value for key, value in article.items() if key != "@context"}]
+        return [schema for schema in schemas if schema.get("@type") != "BlogPosting"] + nodes
 
     def _birchseek_is_public(self):
         self.ensure_one()

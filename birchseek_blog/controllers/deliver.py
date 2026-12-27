@@ -62,7 +62,7 @@ class BirchSeekDeliver(http.Controller):
         return self._save(website, article, delivery_id)
 
     def _website(self):
-        return request.website.with_user(SUPERUSER_ID)
+        return request.env.website.with_user(SUPERUSER_ID)
 
     def _test(self, website):
         try:
