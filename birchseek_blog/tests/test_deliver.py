@@ -100,7 +100,7 @@ class TestDeliver(HttpCase):
         self.deliver()
         page = self.url_open(self.posts().website_url).text
         head = page.partition("</head>")[0]
-        self.assertIn("\\u003c/script>\\u003cb>", head)
+        self.assertIn("\\u003c/script\\u003e\\u003cb\\u003e", head)
         self.assertNotIn("</script><b>", page)
 
     def test_the_settings_do_not_show_the_secret(self):
