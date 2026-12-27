@@ -13,7 +13,9 @@ class BlogPost(models.Model):
     birchseek_article_id = fields.Char(string="BirchSeek Article ID", copy=False, readonly=True)
     birchseek_json_ld = fields.Text(string="BirchSeek Structured Data", copy=False, readonly=True)
 
-    _birchseek_article_unique = models.UniqueIndex("(birchseek_article_id) WHERE birchseek_article_id IS NOT NULL")
+    _sql_constraints = [
+        ("birchseek_article_unique", "unique (birchseek_article_id)", "A post for this BirchSeek article exists."),
+    ]
 
     @api.model
     def _birchseek_save(self, website, article):
