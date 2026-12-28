@@ -1,9 +1,11 @@
+import html
 import json
 import re
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
+HEADING = re.compile(r"\s*<h1\b[^>]*>(.*?)</h1>\s*", re.IGNORECASE | re.DOTALL)
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
@@ -51,7 +53,7 @@ class Article:
             id=article_id,
             title=_text(data, "title"),
             slug=_text(data, "slug"),
-            html=_text(data, "html"),
+            html=_without_heading(_text(data, "html"), _text(data, "title")),
             excerpt=_text(data, "excerpt"),
             seo_title=_text(meta, "title"),
             seo_description=_text(meta, "description"),
@@ -68,6 +70,18 @@ class Article:
 def _text(data, key):
     value = data.get(key)
     return value.strip() if isinstance(value, str) else ""
+
+
+def _without_heading(body, title):
+    """The body starts with the title as an h1. Odoo prints the title of a post itself."""
+    match = HEADING.match(body)
+    if match and _plain(re.sub(r"<[^>]*>", "", match[1])) == _plain(title):
+        return body[match.end() :]
+    return body
+
+
+def _plain(text):
+    return html.unescape(text).strip().casefold()
 
 
 def _child(data, key, kind):
