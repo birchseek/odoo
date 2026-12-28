@@ -17,7 +17,7 @@ The store reads each field from the repository.
 | Price | None | `__manifest__.py` has no price |
 | Author, website | BirchSeek, https://birchseek.com | `__manifest__.py` |
 | Support | contact@birchseek.com | `__manifest__.py` |
-| Versions | 18.0.1.0.0, 19.0.1.0.0, 20.0.1.0.0 | One branch for each Odoo version |
+| Versions | 18.0.1.0.1, 19.0.1.0.1, 20.0.1.0.1 | One branch for each Odoo version |
 | Depends | website_blog | `__manifest__.py` |
 | Description | `static/description/index.html` | Bootstrap classes, no external link, only a mailto link |
 | Icon | `static/description/icon.png` (256 x 256) | |

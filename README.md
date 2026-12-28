@@ -41,6 +41,9 @@ Without this, the endpoint answers `404`.
 | Language | The language of the website that matches, or its default language |
 | Structured data | JSON-LD in the head of the page. In Odoo 20 it replaces the data that Odoo makes for the post |
 
+The text from BirchSeek starts with the title as an h1. The module takes this heading out, because the
+page already has the title. It keeps a different h1.
+
 Images become public attachments of the website.
 
 New posts are unpublished. Turn on **Publish at once** to change this. The author is the contact in the
