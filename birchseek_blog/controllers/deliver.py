@@ -11,7 +11,7 @@ from ..tools.signature import is_valid_signature
 
 _logger = logging.getLogger(__name__)
 
-RECEIVER = "odoo/1.0.0"
+RECEIVER = "odoo/1.0.1"
 MAX_BODY_BYTES = 10 * 1024 * 1024
 
 
